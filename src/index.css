@@ -1,0 +1,67 @@
+/* Base directives and general styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #F7F7F4;
+    --color-text: #222222;
+    --color-accent: #2D6BFF;
+    --color-secondary: #F0C36C;
+    --color-border: #E8E8E3;
+    --color-mutedText: #555555;
+    --color-cardBg: #FFFFFF;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+  }
+}
+
+/* Custom scrollbar to match high quality documentation guidelines */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Custom decorative persistent guideline inspired by a manual margin */
+.manual-margin-line {
+  position: relative;
+}
+.manual-margin-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-accent);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .manual-margin-line::before {
+    left: -2rem;
+  }
+}
